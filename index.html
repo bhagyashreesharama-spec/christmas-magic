@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Christmas Magic 🎄</title>
+<meta name="description" content="Some little moments make the biggest memories. Welcome to your little Christmas wonderland.">
+<meta name="theme-color" content="#0a1030">
+<meta property="og:title" content="A Little Christmas Magic 🎄">
+<meta property="og:description" content="A little Christmas wonderland, made with love.">
+<meta property="og:image" content="assets/art/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="logo" href="#" data-go="0" aria-label="A Little Christmas Magic - home">
+    <span class="moon" aria-hidden="true">🌙</span>
+    <span class="logo-text">A Little Christmas Magic</span>
+    <span aria-hidden="true">🎄</span>
+  </a>
+  <nav id="nav" class="nav" aria-label="Main">
+    <button class="nav-link" data-go="0"><span aria-hidden="true">🏠</span> Home</button>
+    <button class="nav-link" data-go="2"><span aria-hidden="true">🎁</span> Surprise</button>
+    <button class="nav-link" data-go="3"><span aria-hidden="true">🎄</span> Memories</button>
+    <button class="nav-link" data-go="4"><span aria-hidden="true">💌</span> Letter</button>
+    <button class="nav-link" data-go="5"><span aria-hidden="true">❤️</span> With Love</button>
+  </nav>
+  <div class="music" id="music">
+    <button id="music-btn" class="pill music-main" aria-pressed="false" aria-label="Play music">
+      <span class="note" aria-hidden="true">♫</span>
+      <span id="music-label">Play Music</span>
+      <span class="pp" id="music-icon" aria-hidden="true">▶</span>
+    </button>
+    <button id="mute-btn" class="pill mute" aria-pressed="false" aria-label="Mute music" title="Mute / unmute">🔊</button>
+  </div>
+  <button id="burger" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</header>
+<div id="music-status" class="music-status" role="status" aria-live="polite">Music is off — tap Play Music 🎵</div>
+
+<main id="app">
+
+<!-- 0 · HOME -->
+<section class="screen active" id="screen-0" data-scene="home">
+  <div class="art art-girl"><img src="assets/art/girl.jpg" alt="Anime girl in a Santa hat holding a glowing red Christmas gift" width="795" height="846"></div>
+  <div class="art art-tree" id="tree-wrap"><img src="assets/art/tree.jpg" alt="A glowing Christmas tree with a snowman" width="347" height="901"><div class="lights" id="lights" aria-hidden="true"></div></div>
+  <div class="hero">
+    <h1 class="script-title"><span class="cap">Merry</span><span class="cap big">Christmas</span></h1>
+    <p class="tag">Some little moments make the biggest memories.<br>Welcome to your little Christmas wonderland.</p>
+    <div class="divider" aria-hidden="true"><i></i><b>♡</b><i></i></div>
+    <form id="name-form" class="name-form" autocomplete="off" novalidate>
+      <label for="name-input" class="ask">What should we call you?</label>
+      <div class="field"><span aria-hidden="true">👤</span>
+        <input id="name-input" name="name" type="text" maxlength="24" placeholder="Enter your name..." aria-describedby="name-hint" autocomplete="given-name">
+      </div>
+      <p id="name-hint" class="hint" role="alert"></p>
+      <button type="submit" class="cta">🎁 ENTER THE MAGIC ✨</button>
+    </form>
+  </div>
+</section>
+
+<!-- 1 · GREETING -->
+<section class="screen" id="screen-1" data-scene="greeting" aria-hidden="true" inert>
+  <div class="backdrop" style="--img:url(assets/art/village.jpg)"></div>
+  <div class="center">
+    <figure class="portrait reveal"><img src="assets/art/face.jpg" alt="Anime girl smiling up at the Christmas sky"></figure>
+    <h2 class="script-title greet reveal">Merry Christmas, <span data-name>friend</span>! <span class="heart">❤️</span></h2>
+    <p class="lead reveal">May your heart be filled with happiness, your home with warmth, and your life with beautiful moments.</p>
+    <button class="cta reveal" data-go="2">🎁 Open Your Surprise</button>
+  </div>
+</section>
+
+<!-- 2 · SURPRISE -->
+<section class="screen" id="screen-2" data-scene="gift" aria-hidden="true" inert>
+  <div class="backdrop" style="--img:url(assets/art/street.jpg)"></div>
+  <div class="center gift-stage">
+    <h2 class="sect-title reveal" id="gift-title">A little surprise for <span data-name>you</span> ✨</h2>
+    <div class="gift-wrap" id="gift-wrap">
+      <button id="gift" class="gift" aria-label="Open the Christmas gift">
+        <span class="glow"></span>
+        <span class="box"><span class="rib-v"></span><span class="rib-h"></span></span>
+        <span class="lid"><span class="rib-v"></span><span class="bow"><i></i><i></i><b></b></span></span>
+      </button>
+      <p class="tap" id="gift-hint">Tap the gift to open it 🎁</p>
+    </div>
+    <article class="card" id="gift-card" aria-hidden="true">
+      <img src="assets/art/face.jpg" alt="Anime girl smiling at the glowing Christmas night">
+      <div class="card-text">
+        <h3 class="script-title">Your Christmas Wish</h3>
+        <p>May this Christmas wrap you in warmth, fill your days with laughter, and gift you little moments you'll remember forever.</p>
+        <button class="cta small" id="to-memories">See the Memories 🎄</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 3 · MEMORIES -->
+<section class="screen scroll" id="screen-3" data-scene="memories" aria-hidden="true" inert>
+  <div class="center wide">
+    <h2 class="script-title mem-title reveal">Little Christmas Memories</h2>
+    <p class="lead reveal">Snowy nights, glowing lights and the warmest little moments.</p>
+    <div class="gallery">
+      <figure class="shot s-village reveal" tabindex="0"><img src="assets/art/village.jpg" alt="Snowy village with a glowing church tower" loading="lazy"><figcaption>The village that glows at night</figcaption></figure>
+      <figure class="shot s-face reveal" tabindex="0"><img src="assets/art/face.jpg" alt="Anime girl enjoying the winter night" loading="lazy"><figcaption>Smiling at the winter sky</figcaption></figure>
+      <figure class="shot s-lantern reveal" tabindex="0"><img src="assets/art/lantern.jpg" alt="Snowy fence with a warm lantern and a Believe in the Magic sign" loading="lazy"><figcaption>A lantern, a promise: believe</figcaption></figure>
+      <figure class="shot s-gift reveal" tabindex="0"><img src="assets/art/gift.jpg" alt="Red gift with golden ribbon and sparkles" loading="lazy"><figcaption>Gifts full of sparkle</figcaption></figure>
+      <figure class="shot s-snow reveal" tabindex="0"><img src="assets/art/snowman.jpg" alt="Smiling snowman by the Christmas tree" loading="lazy"><figcaption>Our snowman friend</figcaption></figure>
+      <figure class="shot s-street reveal" tabindex="0"><img src="assets/art/street.jpg" alt="Cozy warm-lit houses and gifts in the snow" loading="lazy"><figcaption>Cozy lights on a quiet street</figcaption></figure>
+    </div>
+    <button class="cta reveal" data-go="4">💌 Open Your Magic Letter</button>
+  </div>
+</section>
+
+<!-- 4 · MAGIC LETTER -->
+<section class="screen scroll" id="screen-4" data-scene="letter" aria-hidden="true" inert>
+  <div class="backdrop" style="--img:url(assets/art/lantern.jpg)"></div>
+  <div class="center letter-stage" id="letter-stage">
+    <h2 class="sect-title reveal">A magic letter for <span data-name>you</span> 💌</h2>
+    <div class="env-wrap" id="env-wrap">
+      <button id="envelope" class="envelope" aria-label="Open the magic letter">
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">❤</span>
+      </button>
+      <p class="tap" id="letter-hint">Tap the envelope to break the seal 💌</p>
+    </div>
+    <article class="paper" id="paper" aria-hidden="true">
+      <div class="paper-in">
+        <p class="typed" id="typed" aria-live="polite"></p>
+        <p class="sign" id="sign">With all my love,<br>your little Christmas magic ✨</p>
+      </div>
+      <div class="paper-actions">
+        <button class="ghost small" id="skip-type">Show full letter</button>
+        <button class="cta small" id="to-love" data-go="5" hidden>❤️ Continue With Love</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 5 · WITH LOVE -->
+<section class="screen" id="screen-5" data-scene="love" aria-hidden="true" inert>
+  <div class="backdrop" style="--img:url(assets/art/snowman.jpg)"></div>
+  <div class="center">
+    <h2 class="script-title love-title reveal">With Love, <span data-name>friend</span></h2>
+    <p class="final reveal">May this Christmas bring you countless reasons to smile.</p>
+    <p class="final reveal">May every little dream in your heart find its way to reality.</p>
+    <p class="final reveal strong">Sending you love, warmth and endless Christmas magic!</p>
+    <div class="actions reveal">
+      <button class="cta" id="share">Send Christmas Love ❤️</button>
+      <button class="ghost" id="wish">⭐ Make a Wish</button>
+      <button class="ghost" id="replay">↺ Start Again</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="veil" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" hidden><button class="lb-close" aria-label="Close">✕</button><img alt=""><p></p></div>
+
+<script src="script.js"></script>
+</body>
+</html>
